@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Connected · Steven Content Scheduler</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Steven Content Scheduler</h1><div id="out"></div>
+<script>
+const p = new URLSearchParams(location.search), out = document.getElementById("out");
+if (p.get("code")) {
+  out.innerHTML = "<p>✓ Account authorized. Copy the code below into the setup window on the Mac (valid for a few minutes):</p><p><code id='c'></code></p><button id='b'>Copy</button>";
+  document.getElementById("c").textContent = p.get("code");
+  document.getElementById("b").onclick = () => navigator.clipboard.writeText(p.get("code")).then(() => b.textContent = "Copied ✓");
+} else if (p.get("error")) {
+  out.textContent = "Authorization failed: " + (p.get("error_description") || p.get("error"));
+} else { out.textContent = "This page receives the authorization result. Nothing to see here."; }
+</script></body></html>
